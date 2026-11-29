@@ -73,5 +73,16 @@
 
     </div>
 
+    {% if user.is_authenticated %}
+  <span>Olá, {{ user.username }}</span>
+  <form method="post" action="{% url 'logout' %}" style="display:inline">
+    {% csrf_token %}
+    <button type="submit">Sair</button>
+  </form>
+{% else %}
+  <a href="{% url 'login' %}">Entrar</a>
+  <a href="{% url 'cadastro' %}">Criar conta</a>
+{% endif %}
+
 </body>
 </html>
