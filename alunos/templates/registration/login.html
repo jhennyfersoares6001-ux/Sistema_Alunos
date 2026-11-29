@@ -1,7 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
 <h2>Entrar</h2>
-<form method="post">
+<form method="post" class="painel">
   {% csrf_token %}
   {{ form.as_p }}
-  <button type="submit">Entrar</button>
+  <button class="btn" type="submit">Entrar</button>
+  <p class="suave" style="margin-top:14px">Não tem conta? <a href="{% url 'cadastro' %}">Criar conta</a></p>
 </form>
-<p>Não tem conta? <a href="{% url 'cadastro' %}">Cadastre-se</a></p>
+{% endblock %}

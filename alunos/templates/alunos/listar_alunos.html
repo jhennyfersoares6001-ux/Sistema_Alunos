@@ -1,75 +1,39 @@
-{% load static %}
+{% extends "base.html" %}
+{% block titulo %}Alunos{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h2>Alunos cadastrados ({{ alunos|length }})</h2>
+  <a class="btn" href="{% url 'cadastrar_aluno' %}">Novo aluno</a>
+</div>
 
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% if request.session.ultimo_aluno %}
+  <p class="suave">Último aluno salvo: {{ request.session.ultimo_aluno }}</p>
+{% endif %}
 
-    <title>Lista de Alunos</title>
-
-    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
-</head>
-
-<body>
-
-    {% if messages %}
-    {% for msg in messages %}
-        <p>{{ msg }}</p>
-    {% endfor %}
-    {% endif %}
-
-    {% if request.session.ultimo_aluno %}
-        <p>Último aluno salvo: {{ request.session.ultimo_aluno }}</p>
-    {% endif %}
-
-    <h1>Lista de Alunos</h1>
-
-    <a href="{% url 'cadastrar_aluno' %}">
-        Cadastrar novo aluno
-    </a>
-
-    <a href="{% url 'listar_cursos' %}">
-        Ver cursos cadastrados
-    </a>
-
-    <a href="{% url 'pagina_inicial' %}">Voltar para a tela inicial</a>
-
-    <div class="lista-alunos">
-
-        {% for aluno in alunos %}
-
-            <div class="cartao-aluno">
-
-                <h3>{{ aluno.nome }}</h3>
-
-                <p>
-                    <strong>E-mail:</strong>
-                    {{ aluno.email }}
-                </p>
-
-                <p>
-                    <strong>Curso:</strong>
-                    {{ aluno.curso.nome }}
-                </p>
-
-                <a href="{% url 'editar_aluno' aluno.id %}">
-                    Editar
-                </a>
-
-                <a href="{% url 'excluir_aluno' aluno.id %}">
-                    Excluir
-                </a>
-
-            </div>
-
-        {% empty %}
-
-            <p>Nenhum aluno cadastrado ainda.</p>
-
-        {% endfor %}
-
-    </div>
-
-</body>
-</html>
+{% if alunos %}
+<div class="tabela-wrap">
+  <table>
+    <thead>
+      <tr><th>Nome</th><th>E-mail</th><th>Curso</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+      {% for aluno in alunos %}
+      <tr>
+        <td>{{ aluno.nome }}</td>
+        <td>{{ aluno.email }}</td>
+        <td>{{ aluno.curso }}</td>
+        <td>
+          <div class="botoes">
+            <a class="btn btn-editar" href="{% url 'editar_aluno' aluno.id %}">Editar</a>
+            <a class="btn btn-excluir" href="{% url 'excluir_aluno' aluno.id %}">Excluir</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="vazio">Nenhum aluno cadastrado. Clique em "Novo aluno" para começar.</p>
+{% endif %}
+{% endblock %}

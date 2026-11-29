@@ -9,7 +9,10 @@ from .forms import AlunoForm, CursoForm
 
 # PÁGINA INICIAL 
 def pagina_inicial(request):
-    return render(request, 'inicio/index.html')
+    return render(request, 'inicio/index.html', {
+        'total_alunos': Aluno.objects.count(),
+        'total_cursos': Curso.objects.count(),
+    })
 
 
 # CADASTRO DE USUÁRIO 
