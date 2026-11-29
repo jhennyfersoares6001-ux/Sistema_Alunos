@@ -1,13 +1,28 @@
+from functools import wraps
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .models import Aluno, Curso
 from .forms import AlunoForm, CursoForm
 
 
-# PÁGINA INICIAL 
+# ---------- PERMISSÃO: só administradores (is_staff) ----------
+def staff_required(view):
+    @login_required
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if not request.user.is_staff:
+            messages.error(request, 'Você não tem permissão para fazer isso. Peça a um administrador.')
+            return redirect('pagina_inicial')
+        return view(request, *args, **kwargs)
+    return wrapper
+
+
+# ---------- PÁGINA INICIAL (pública) ----------
 def pagina_inicial(request):
     return render(request, 'inicio/index.html', {
         'total_alunos': Aluno.objects.count(),
@@ -15,7 +30,7 @@ def pagina_inicial(request):
     })
 
 
-# CADASTRO DE USUÁRIO 
+# ---------- CADASTRO DE USUÁRIO (conta para entrar no sistema) ----------
 def cadastro(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
@@ -29,19 +44,28 @@ def cadastro(request):
     return render(request, 'registration/cadastro.html', {'form': form})
 
 
-# ALUNOS
+# ---------- ALUNOS ----------
 @login_required
 def listar_alunos(request):
-    alunos = Aluno.objects.all()
-    cursos = Curso.objects.all()
+    busca = request.GET.get('q', '').strip()
+    curso_id = request.GET.get('curso', '')
+
+    alunos = Aluno.objects.select_related('curso').all()
+
+    if busca:
+        alunos = alunos.filter(Q(nome__icontains=busca) | Q(email__icontains=busca))
+    if curso_id.isdigit():
+        alunos = alunos.filter(curso_id=int(curso_id))
 
     return render(request, 'alunos/listar_alunos.html', {
         'alunos': alunos,
-        'cursos': cursos
+        'cursos': Curso.objects.all(),
+        'busca': busca,
+        'curso_id': curso_id,
     })
 
 
-@login_required
+@staff_required
 def cadastrar_aluno(request):
     if request.method == 'POST':
         form = AlunoForm(request.POST)
@@ -54,12 +78,10 @@ def cadastrar_aluno(request):
     else:
         form = AlunoForm()
 
-    return render(request, 'alunos/cadastrar_aluno.html', {
-        'form': form
-    })
+    return render(request, 'alunos/cadastrar_aluno.html', {'form': form})
 
 
-@login_required
+@staff_required
 def editar_aluno(request, id):
     aluno = get_object_or_404(Aluno, id=id)
 
@@ -77,7 +99,7 @@ def editar_aluno(request, id):
     return render(request, 'alunos/formulario.html', {'form': form})
 
 
-@login_required
+@staff_required
 def excluir_aluno(request, id):
     aluno = get_object_or_404(Aluno, id=id)
 
@@ -89,7 +111,7 @@ def excluir_aluno(request, id):
     return render(request, 'alunos/confirmar_exclusao.html', {'aluno': aluno})
 
 
-# CURSOS 
+# ---------- CURSOS ----------
 @login_required
 def listar_cursos(request):
     cursos = Curso.objects.all()
@@ -97,7 +119,7 @@ def listar_cursos(request):
     return render(request, 'alunos/listar_cursos.html', {'cursos': cursos})
 
 
-@login_required
+@staff_required
 def cadastrar_curso(request):
     if request.method == 'POST':
         form = CursoForm(request.POST)
@@ -112,7 +134,7 @@ def cadastrar_curso(request):
     return render(request, 'alunos/formulario_curso.html', {'form': form})
 
 
-@login_required
+@staff_required
 def editar_curso(request, id):
     curso = get_object_or_404(Curso, id=id)
 
@@ -129,7 +151,7 @@ def editar_curso(request, id):
     return render(request, 'alunos/formulario_curso.html', {'form': form})
 
 
-@login_required
+@staff_required
 def excluir_curso(request, id):
     curso = get_object_or_404(Curso, id=id)
 

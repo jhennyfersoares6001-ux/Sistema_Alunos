@@ -3,14 +3,19 @@
 {% block conteudo %}
 <div class="cabecalho">
   <h2>Cursos cadastrados ({{ cursos|length }})</h2>
-  <a class="btn" href="{% url 'cadastrar_curso' %}">Novo curso</a>
+  {% if user.is_staff %}
+    <a class="btn" href="{% url 'cadastrar_curso' %}">Novo curso</a>
+  {% endif %}
 </div>
 
 {% if cursos %}
 <div class="tabela-wrap">
   <table>
     <thead>
-      <tr><th>Nome</th><th>Descrição</th><th>Alunos</th><th>Ações</th></tr>
+      <tr>
+        <th>Nome</th><th>Descrição</th><th>Alunos</th>
+        {% if user.is_staff %}<th>Ações</th>{% endif %}
+      </tr>
     </thead>
     <tbody>
       {% for curso in cursos %}
@@ -18,18 +23,20 @@
         <td>{{ curso.nome }}</td>
         <td>{{ curso.descricao|default:"—" }}</td>
         <td>{{ curso.alunos.count }}</td>
+        {% if user.is_staff %}
         <td>
           <div class="botoes">
             <a class="btn btn-editar" href="{% url 'editar_curso' curso.id %}">Editar</a>
             <a class="btn btn-excluir" href="{% url 'excluir_curso' curso.id %}">Excluir</a>
           </div>
         </td>
+        {% endif %}
       </tr>
       {% endfor %}
     </tbody>
   </table>
 </div>
 {% else %}
-  <p class="vazio">Nenhum curso cadastrado. Clique em "Novo curso" para começar.</p>
+  <p class="vazio">Nenhum curso cadastrado.{% if user.is_staff %} Clique em "Novo curso" para começar.{% endif %}</p>
 {% endif %}
 {% endblock %}

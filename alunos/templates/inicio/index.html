@@ -12,19 +12,27 @@
   </div>
 
   <div class="acoes">
-    <div class="cartao">
-      <h3>Cadastrar aluno</h3>
-      <p>Matricule um aluno em um curso.</p>
-      <a class="btn" href="{% url 'cadastrar_aluno' %}">Cadastrar</a>
-    </div>
-    <div class="cartao">
-      <h3>Cadastrar curso</h3>
-      <p>Crie um curso para receber alunos.</p>
-      <a class="btn" href="{% url 'cadastrar_curso' %}">Cadastrar</a>
-    </div>
+    {% if user.is_staff %}
+      <div class="cartao">
+        <h3>Cadastrar aluno</h3>
+        <p>Matricule um aluno em um curso.</p>
+        <a class="btn" href="{% url 'cadastrar_aluno' %}">Cadastrar</a>
+      </div>
+      <div class="cartao">
+        <h3>Cadastrar curso</h3>
+        <p>Crie um curso para receber alunos.</p>
+        <a class="btn" href="{% url 'cadastrar_curso' %}">Cadastrar</a>
+      </div>
+    {% else %}
+      <div class="cartao">
+        <h3>Ver cursos</h3>
+        <p>Consulte os cursos disponíveis.</p>
+        <a class="btn" href="{% url 'listar_cursos' %}">Abrir lista</a>
+      </div>
+    {% endif %}
     <div class="cartao">
       <h3>Ver alunos</h3>
-      <p>Edite ou exclua alunos já cadastrados.</p>
+      <p>{% if user.is_staff %}Edite ou exclua alunos já cadastrados.{% else %}Busque e consulte os alunos cadastrados.{% endif %}</p>
       <a class="btn btn-neutro" href="{% url 'listar_alunos' %}">Abrir lista</a>
     </div>
   </div>
@@ -33,7 +41,7 @@
     <p class="suave">Último aluno salvo: {{ request.session.ultimo_aluno }}</p>
   {% endif %}
 {% else %}
-  <p>Entre na sua conta para gerenciar alunos e cursos.</p>
+  <p>Entre na sua conta para consultar alunos e cursos.</p>
   <a class="btn" href="{% url 'login' %}">Entrar</a>
   <a class="btn btn-neutro" href="{% url 'cadastro' %}">Criar conta</a>
 {% endif %}

@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}Sistema de Alunos{% endblock %}</title>
   <style>
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+  .filtros input,.filtros select{padding:10px 12px;background:#070920;border:1px solid #2a3280;border-radius:10px;color:var(--txt);font:inherit}
+  .filtros input{flex:1 1 220px}
+
 {% verbatim %}
 :root{--bg:#0a0b1f;--painel:#161b45;--painel2:#10143a;--borda:#2f3a8f;--azul:#4457d8;--lav:#a5b4fc;--txt:#eef0ff;--suave:#a8b0e0;--laranja:#f97316;--raio:14px}
 *{box-sizing:border-box}
