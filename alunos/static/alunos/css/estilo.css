@@ -66,3 +66,8 @@ tbody tr:hover{background:#151a4a}
 @media (prefers-reduced-motion:no-preference){.btn,.menu a{transition:filter .15s}}
 .btn:hover,.menu a:hover{filter:brightness(1.12)}
 @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.acoes{grid-template-columns:1fr}.menu .fim{margin-left:0}}
+
+/* busca e filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.filtros input,.filtros select{padding:10px 12px;background:#070920;border:1px solid #2a3280;border-radius:10px;color:var(--txt);font:inherit}
+.filtros input{flex:1 1 220px}

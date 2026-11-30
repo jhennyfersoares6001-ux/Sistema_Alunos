@@ -10,7 +10,7 @@ from .models import Aluno, Curso
 from .forms import AlunoForm, CursoForm
 
 
-# ---------- PERMISSÃO: só administradores (is_staff) ----------
+# PERMISSÃO
 def staff_required(view):
     @login_required
     @wraps(view)
@@ -22,7 +22,7 @@ def staff_required(view):
     return wrapper
 
 
-# ---------- PÁGINA INICIAL (pública) ----------
+# PÁGINA INICIAL
 def pagina_inicial(request):
     return render(request, 'inicio/index.html', {
         'total_alunos': Aluno.objects.count(),
@@ -30,7 +30,7 @@ def pagina_inicial(request):
     })
 
 
-# ---------- CADASTRO DE USUÁRIO (conta para entrar no sistema) ----------
+# CADASTRO DE USUÁRIO
 def cadastro(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
@@ -44,7 +44,7 @@ def cadastro(request):
     return render(request, 'registration/cadastro.html', {'form': form})
 
 
-# ---------- ALUNOS ----------
+# ALUNO
 @login_required
 def listar_alunos(request):
     busca = request.GET.get('q', '').strip()
@@ -111,7 +111,7 @@ def excluir_aluno(request, id):
     return render(request, 'alunos/confirmar_exclusao.html', {'aluno': aluno})
 
 
-# ---------- CURSOS ----------
+# CURSOS
 @login_required
 def listar_cursos(request):
     cursos = Curso.objects.all()

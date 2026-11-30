@@ -1,86 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titulo %}Sistema de Alunos{% endblock %}</title>
-  <style>
-  .filtros{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
-  .filtros input,.filtros select{padding:10px 12px;background:#070920;border:1px solid #2a3280;border-radius:10px;color:var(--txt);font:inherit}
-  .filtros input{flex:1 1 220px}
-
-{% verbatim %}
-:root{--bg:#0a0b1f;--painel:#161b45;--painel2:#10143a;--borda:#2f3a8f;--azul:#4457d8;--lav:#a5b4fc;--txt:#eef0ff;--suave:#a8b0e0;--laranja:#f97316;--raio:14px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5}
-.topo,main{max-width:1000px;margin:0 auto;padding:0 20px}
-.topo{padding-top:22px}
-main{padding-top:26px;padding-bottom:60px}
-a{color:var(--lav)}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-
-/* marca */
-.marca{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
-.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#c4b5fd,#8b9bff);display:grid;place-items:center;font-size:22px}
-.marca h1{margin:0;font-size:1.5rem}
-.marca h1 span{background:linear-gradient(90deg,#a5b4fc,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.marca small{display:block;color:var(--suave)}
-
-/* menu */
-.menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
-.menu a,.menu button{font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid #262c6b;background:#101437;color:var(--txt);text-decoration:none;cursor:pointer}
-.menu a.ativo{background:linear-gradient(#b4c0ff,#8b9bff);color:#0b0d2a;border-color:transparent}
-.menu .fim{margin-left:auto;display:flex;gap:8px;align-items:center}
-.menu .fim span{color:var(--suave)}
-.menu form{margin:0}
-
-/* textos */
-h2{color:var(--lav);margin:0 0 16px}
-h3{margin:0 0 4px;color:var(--lav)}
-.suave,.vazio{color:var(--suave)}
-.cabecalho{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.msg{padding:12px 16px;border-radius:12px;background:#17204f;border-left:4px solid var(--lav);margin:0 0 16px}
-
-/* início */
-.hero{background:linear-gradient(135deg,#a5b4fc,#8b9bff);color:#161a4d;border-radius:16px;padding:28px 30px;margin-bottom:26px}
-.hero h2{color:#161a4d;margin:0 0 6px}
-.hero p{margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
-.stats strong{display:block;font-size:2rem;color:var(--lav);line-height:1.1}
-.stats span{color:var(--suave)}
-.acoes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
-.cartao{padding:16px;border-radius:var(--raio);border:1px solid #20277a}
-.cartao p{margin:0 0 12px}
-
-/* formulários */
-.painel{background:linear-gradient(160deg,var(--painel),var(--painel2));border:1px solid var(--borda);border-radius:var(--raio);padding:22px;max-width:520px}
-.painel p{margin:0 0 14px}
-.painel label{display:block;font-weight:700;margin-bottom:6px}
-.painel input:not([type=checkbox]),.painel select,.painel textarea{width:100%;padding:10px 12px;background:#070920;border:1px solid #2a3280;border-radius:10px;color:var(--txt);font:inherit}
-.painel ul{color:var(--suave);font-size:.85rem;padding-left:18px}
-.painel .errorlist{color:#fda4af;list-style:none;padding:0;margin:0 0 6px}
-.helptext{color:var(--suave);font-size:.85rem}
-
-/* botões */
-.btn{display:inline-block;padding:9px 18px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:linear-gradient(#b4c0ff,#8b9bff);color:#0b0d2a}
-.btn-editar{background:var(--azul);color:#fff}
-.btn-excluir{background:var(--laranja);color:#fff}
-.btn-neutro{background:#1a2060;color:var(--lav);border:1px solid var(--borda)}
-
-/* tabela */
-.tabela-wrap{overflow-x:auto;border:1px solid var(--borda);border-radius:var(--raio);margin-top:14px}
-table{width:100%;border-collapse:collapse;background:var(--painel2)}
-th{background:#3f51c5;color:#dfe4ff;text-align:left;padding:12px 14px;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
-td{padding:12px 14px;border-top:1px solid #232a70}
-tbody tr:hover{background:#151a4a}
-.botoes{display:flex;gap:8px}
-
-@media (prefers-reduced-motion:no-preference){.btn,.menu a{transition:filter .15s}}
-.btn:hover,.menu a:hover{filter:brightness(1.12)}
-@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.acoes{grid-template-columns:1fr}.menu .fim{margin-left:0}}
-
-{% endverbatim %}
-  </style>
+  <link rel="stylesheet" href="{% static 'alunos/css/estilo.css' %}">
 </head>
 <body>
   <header class="topo">
